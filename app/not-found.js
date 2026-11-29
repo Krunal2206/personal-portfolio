@@ -21,8 +21,8 @@ const NotFound = () => {
         Page Not Found
       </h2>
       <p className="text-[var(--tertiary-color)] max-w-md mb-10 text-base leading-relaxed">
-        The page you're looking for doesn't exist or has been moved. Let's get
-        you back to somewhere useful.
+        The page you&apos;re looking for doesn&apos;t exist or has been moved.
+        Let&apos;s get you back to somewhere useful.
       </p>
 
       {/* Back home button */}

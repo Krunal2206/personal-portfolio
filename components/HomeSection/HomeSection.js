@@ -23,7 +23,7 @@ const HomeSection = () => {
               Krunal Thakar
             </h2>
             <div className="text-3xl sm:text-4xl font-bold">
-              I'm <TypewriterEffectLoop />
+              I&apos;m <TypewriterEffectLoop />
             </div>
           </div>
 

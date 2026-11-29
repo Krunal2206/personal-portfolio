@@ -1,4 +1,4 @@
-import AboutSection from "@/components/AboutSection.js/AboutSection";
+import AboutSection from "@/components/AboutSection/AboutSection";
 import ContactSection from "@/components/ContactSection/ContactSection";
 import HomeSection from "@/components/HomeSection/HomeSection";
 import ProjectSection from "@/components/ProjectSection/ProjectSection";
