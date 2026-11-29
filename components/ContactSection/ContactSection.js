@@ -29,7 +29,7 @@ const ContactSection = () => {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(data), // includes the honeypot "website" field
       });
 
       const result = await res.json();
@@ -45,7 +45,7 @@ const ContactSection = () => {
       reset();
       setSubmitStatus("success");
       setTimeout(() => setSubmitStatus(null), 6000);
-    } catch (err) {
+    } catch {
       setError("root", { message: "Network error. Please try again." });
       setSubmitStatus("error");
     }
@@ -74,7 +74,7 @@ const ContactSection = () => {
           <div className="flex items-center gap-3 mb-6 px-4 py-3 rounded-lg bg-green-500/20 border border-green-500/40 text-green-400">
             <FiCheckCircle size={20} className="flex-shrink-0" />
             <p className="text-sm font-medium">
-              Message sent! I'll get back to you soon.
+              Message sent! I&apos;ll get back to you soon.
             </p>
           </div>
         </Transition>
@@ -101,18 +101,36 @@ const ContactSection = () => {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           {/* First Name & Last Name */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <FormField label="First Name" error={errors.firstName?.message}>
+            <FormField
+              label="First Name"
+              htmlFor="firstName"
+              error={errors.firstName?.message}
+            >
               <input
                 type="text"
                 placeholder="First Name"
+                id="firstName"
+                aria-invalid={errors.firstName ? "true" : "false"}
+                aria-describedby={
+                  errors.firstName ? "firstName-error" : undefined
+                }
                 {...register("firstName")}
                 className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
               />
             </FormField>
-            <FormField label="Last Name" error={errors.lastName?.message}>
+            <FormField
+              label="Last Name"
+              htmlFor="lastName"
+              error={errors.lastName?.message}
+            >
               <input
                 type="text"
                 placeholder="Last Name"
+                id="lastName"
+                aria-invalid={errors.lastName ? "true" : "false"}
+                aria-describedby={
+                  errors.lastName ? "lastName-error" : undefined
+                }
                 {...register("lastName")}
                 className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
               />
@@ -120,24 +138,53 @@ const ContactSection = () => {
           </div>
 
           {/* Email */}
-          <FormField label="Email" error={errors.email?.message}>
+          <FormField
+            label="Email"
+            htmlFor="email"
+            error={errors.email?.message}
+          >
             <input
               type="email"
               placeholder="Email"
+              id="email"
+              aria-invalid={errors.email ? "true" : "false"}
+              aria-describedby={errors.email ? "email-error" : undefined}
               {...register("email")}
               className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
             />
           </FormField>
 
           {/* Message */}
-          <FormField label="Message" error={errors.message?.message}>
+          <FormField
+            label="Message"
+            htmlFor="message"
+            error={errors.message?.message}
+          >
             <textarea
               placeholder="Your Message"
               rows={4}
+              id="message"
+              aria-invalid={errors.message ? "true" : "false"}
+              aria-describedby={errors.message ? "message-error" : undefined}
               {...register("message")}
               className="w-full px-4 py-2 rounded-md bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
             />
           </FormField>
+
+          {/* Honeypot: hidden from users, bots tend to fill it in */}
+          <div
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+          >
+            <label htmlFor="website">Leave this field empty</label>
+            <input
+              id="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              {...register("website")}
+            />
+          </div>
 
           {/* Submit Button */}
           <button
