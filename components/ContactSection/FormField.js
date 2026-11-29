@@ -1,8 +1,21 @@
-const FormField = ({ label, error, children }) => (
+const FormField = ({ label, htmlFor, error, children }) => (
   <div>
-    <label className="block mb-1 text-[var(--secondary-color)]">{label}</label>
+    <label
+      htmlFor={htmlFor}
+      className="block mb-1 text-[var(--secondary-color)]"
+    >
+      {label}
+    </label>
     {children}
-    {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+    {error && (
+      <p
+        id={`${htmlFor}-error`}
+        role="alert"
+        className="text-red-500 text-sm mt-1"
+      >
+        {error}
+      </p>
+    )}
   </div>
 );
 
