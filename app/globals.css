@@ -1,26 +1,21 @@
 @import "tailwindcss";
 
-/* ✅ Tailwind v4: theme tokens live here, not in tailwind.config.js */
-@theme {
-  --color-background: #030014;
-  --color-primary: #ffffff;
-  --color-secondary: #cccccc;
-  --color-tertiary: #777777;
-  --color-shadow: rgba(255, 255, 255, 0.1);
-}
+/* The CSS variables below are the single source of truth for the color palette. */
 
 /* ✅ Tailwind v4: explicit source paths — covers app/, components/, pages/ */
 @source "../app/**/*.{js,ts,jsx,tsx}";
 @source "../components/**/*.{js,ts,jsx,tsx}";
 @source "../pages/**/*.{js,ts,jsx,tsx}";
 
-/* CSS custom properties — used by your existing var(--x) references */
+/* CSS custom properties used throughout the application. */
 :root {
   --background-color: #030014;
   --primary-color: #ffffff;
   --secondary-color: #ccc;
   --tertiary-color: #777;
   --shadow-color: rgba(255, 255, 255, 0.1);
+  --accent-color: #c4a7ff;
+  --accent-glow: rgba(196, 167, 255, 0.33);
 }
 
 /* Global body styles */
@@ -38,6 +33,10 @@ body {
 .fixed-navbar {
   @apply fixed top-0 left-0 w-full flex items-center justify-between px-6 md:px-12 py-4 backdrop-blur-md border-b shadow-lg z-50 bg-white/10 border-white/20;
   height: 65px;
+}
+
+.navigation-link-active {
+  color: var(--accent-color);
 }
 
 /* Sidebar styles */
