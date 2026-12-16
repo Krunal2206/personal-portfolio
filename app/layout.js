@@ -4,6 +4,7 @@ import Particles from "@/components/Particles/Particles";
 import ScrollToTop from "@/components/Common/ScrollToTop";
 import Footer from "@/components/Footer/Footer";
 import { Analytics } from "@vercel/analytics/react"
+import { MotionConfig } from "motion/react";
 
 export const metadata = {
   title: "Krunal Thakar | Full Stack Developer",
@@ -49,22 +50,24 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        {/* Background particles effect */}
-        <Particles />
+        <MotionConfig reducedMotion="user">
+          {/* Background particles effect */}
+          <Particles />
 
-        {/* Sticky navigation bar */}
-        <Navigation />
+          {/* Sticky navigation bar */}
+          <Navigation />
 
-        {/* Page content */}
-        {children}
+          {/* Page content */}
+          {children}
 
-        {/* Scroll restoration helper */}
-        <ScrollToTop />
+          {/* Scroll restoration helper */}
+          <ScrollToTop />
 
-        {/* Site footer */}
-        <Footer />
+          {/* Site footer */}
+          <Footer />
 
-        <Analytics />
+          <Analytics />
+        </MotionConfig>
       </body>
     </html>
   );
