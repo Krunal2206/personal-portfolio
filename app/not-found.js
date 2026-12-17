@@ -14,7 +14,7 @@ const NotFound = () => {
       </h1>
 
       {/* Icon */}
-      <HiOutlineSparkles size={36} className="text-[#b49bff] mb-4 -mt-4" />
+      <HiOutlineSparkles size={36} className="text-[var(--accent-color)] mb-4 -mt-4" />
 
       {/* Message */}
       <h2 className="text-2xl sm:text-3xl font-bold text-[var(--primary-color)] mb-4">
