@@ -4,9 +4,9 @@ const Loading = () => {
       {/* Animated logo placeholder */}
       <div className="relative w-16 h-16">
         {/* Outer spinning ring */}
-        <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#b49bff] border-r-[#b49bff] animate-spin" />
+        <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[var(--accent-color)] border-r-[var(--accent-color)] animate-spin" />
         {/* Inner pulsing dot */}
-        <div className="absolute inset-3 rounded-full bg-[#b49bff] opacity-20 animate-pulse" />
+        <div className="absolute inset-3 rounded-full bg-[var(--accent-color)] opacity-20 animate-pulse" />
       </div>
 
       {/* Skeleton for hero section */}
