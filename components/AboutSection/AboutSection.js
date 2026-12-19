@@ -18,7 +18,7 @@ const AboutSection = () => {
           <div className="flex flex-col lg:flex-row items-center gap-10">
             {/* Profile Image */}
             <div className="flex-shrink-0">
-              <div className="relative w-48 h-48 rounded-full overflow-hidden border-2 border-[var(--secondary-color)] shadow-lg shadow-[#7042f855]">
+              <div className="relative w-48 h-48 rounded-full overflow-hidden border-2 border-[var(--secondary-color)] shadow-lg shadow-[var(--accent-glow)]">
                 <Image
                   src="/profile.jpg"
                   alt="Krunal Thakar"
@@ -30,7 +30,7 @@ const AboutSection = () => {
             </div>
 
             {/* Biography */}
-            <div className="space-y-4 text-gray-300 text-justify leading-relaxed">
+            <div className="space-y-4 text-gray-300 text-left leading-relaxed">
               <p>
                 I&apos;m Krunal Thakar, a Software Engineer and Master&apos;s
                 student in Applied Computing at the University of Windsor. My
@@ -70,6 +70,7 @@ const AboutSection = () => {
         <Tabs
           containerClassName="w-full lg:space-x-8"
           contentClassName="w-full"
+          initialTabValue="experience"
           tabs={aboutTabs}
         />
       </div>
