@@ -22,6 +22,18 @@ export const aboutTabs = [
     value: "experience",
     items: [
       {
+        role: "Quality Engineer",
+        company: "Cognizant Technology Solutions (TD Bank)",
+        location: "Toronto, ON, Canada",
+        period: "October 2026 – Present",
+        points: [
+          // "Automated and fixed regression scenarios across parallel batch pipelines, improving automation coverage and reducing execution timelines.",
+          // "Architected a cross-repo CI/CD pipeline using GitHub Actions and a self-hosted runner via WSL, implementing a DevSecOps quality gate that enabled fully automated test execution on every code push.",
+          // "Migrated the test automation framework from Selenium to Playwright, significantly reducing execution time and enhancing the stability of the regression suite.",
+          // "Built a Java tool to auto-generate XPath and reusable methods, drastically reducing manual script creation time.",
+        ],
+      },
+      {
         role: "Quality Engineer Intern",
         company: "TD Bank",
         location: "Toronto, ON, Canada",
