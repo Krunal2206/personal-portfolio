@@ -9,6 +9,7 @@ import { motion } from "motion/react";
 import { Transition } from "@headlessui/react";
 import { FiCheckCircle } from "react-icons/fi";
 import { BiErrorCircle } from "react-icons/bi";
+import { socials } from "../config/socials";
 
 const ContactSection = () => {
   const [submitStatus, setSubmitStatus] = useState(null); // "success" | "error" | null
@@ -53,12 +54,14 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="py-16 px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-2xl mx-auto bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-lg shadow-lg"
-      >
+      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(240px,1fr)] gap-6 items-start">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="w-full bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-lg shadow-lg"
+        >
         <h2 className="text-3xl font-bold text-center mb-8">Contact Me</h2>
 
         {/* Success Banner */}
@@ -115,7 +118,7 @@ const ContactSection = () => {
                   errors.firstName ? "firstName-error" : undefined
                 }
                 {...register("firstName")}
-                className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
+                className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:border-[var(--accent-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-color)] hover:border-[var(--secondary-color)] transition"
               />
             </FormField>
             <FormField
@@ -132,7 +135,7 @@ const ContactSection = () => {
                   errors.lastName ? "lastName-error" : undefined
                 }
                 {...register("lastName")}
-                className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
+                className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:border-[var(--accent-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-color)] hover:border-[var(--secondary-color)] transition"
               />
             </FormField>
           </div>
@@ -150,7 +153,7 @@ const ContactSection = () => {
               aria-invalid={errors.email ? "true" : "false"}
               aria-describedby={errors.email ? "email-error" : undefined}
               {...register("email")}
-              className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
+              className="w-full px-4 py-2 rounded-full bg-transparent border border-white/30 text-[var(--primary-color)] focus:border-[var(--accent-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-color)] hover:border-[var(--secondary-color)] transition"
             />
           </FormField>
 
@@ -167,7 +170,7 @@ const ContactSection = () => {
               aria-invalid={errors.message ? "true" : "false"}
               aria-describedby={errors.message ? "message-error" : undefined}
               {...register("message")}
-              className="w-full px-4 py-2 rounded-md bg-transparent border border-white/30 text-[var(--primary-color)] focus:outline-none focus:border-[var(--secondary-color)] hover:border-[var(--secondary-color)] transition"
+              className="w-full px-4 py-2 rounded-md bg-transparent border border-white/30 text-[var(--primary-color)] focus:border-[var(--accent-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-color)] hover:border-[var(--secondary-color)] transition"
             />
           </FormField>
 
@@ -190,7 +193,7 @@ const ContactSection = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 rounded-full bg-[var(--primary-color)] text-[var(--background-color)] font-semibold shadow-md hover:bg-[var(--secondary-color)] transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3 rounded-full bg-[var(--primary-color)] text-[var(--background-color)] font-semibold shadow-md hover:bg-[var(--secondary-color)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-color)] transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <span className="flex items-center justify-center gap-2">
@@ -221,7 +224,40 @@ const ContactSection = () => {
             )}
           </button>
         </form>
-      </motion.div>
+        </motion.div>
+
+        <aside className="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-lg shadow-lg">
+          <h3 className="text-xl font-semibold mb-4">Other ways to connect</h3>
+          <div className="flex flex-col gap-4">
+            {socials
+              .filter((item) => ["Email", "Linkedin"].includes(item.name))
+              .map((item) => {
+                const Icon = item.icon;
+                const label = item.name === "Linkedin" ? "LinkedIn" : item.name;
+                const value =
+                  item.name === "Email"
+                    ? item.href.replace("mailto:", "")
+                    : "Connect on LinkedIn";
+
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={item.name === "Email" ? undefined : "_blank"}
+                    rel={item.name === "Email" ? undefined : "noopener noreferrer"}
+                    className="flex items-center gap-3 text-[var(--primary-color)] hover:text-[var(--accent-color)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-color)] transition-colors"
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                    <span>
+                      <span className="block text-sm font-medium">{label}</span>
+                      <span className="block text-sm text-[var(--tertiary-color)]">{value}</span>
+                    </span>
+                  </a>
+                );
+              })}
+          </div>
+        </aside>
+      </div>
     </section>
   );
 };
