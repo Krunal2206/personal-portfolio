@@ -6,7 +6,7 @@ import Image from "next/image";
 
 const HomeSection = () => {
   return (
-    <section id="home" className="px-6 pt-40">
+    <section id="home" className="px-6 pt-28 pb-16 sm:pt-40">
       <div className="flex flex-col lg:flex-row items-center w-full gap-10 mx-auto lg:max-w-6xl justify-center">
         <div className="flex flex-col gap-5 justify-center max-w-3xl w-full lg:w-1/2">
           <HoverBorderGradient
@@ -14,7 +14,7 @@ const HomeSection = () => {
             as="div"
             className="flex items-center space-x-2 px-4 py-2 bg-black text-white dark:bg-black"
           >
-            <HiOutlineSparkles size={20} className="text-[#b49bff]" />
+            <HiOutlineSparkles size={20} className="text-[var(--accent-color)]" />
             <span className="text-sm">Software Engineer</span>
           </HoverBorderGradient>
 
