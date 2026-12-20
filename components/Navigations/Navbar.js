@@ -36,9 +36,9 @@ const Navbar = ({ toggleSidebar }) => {
           <Image
             src="/logo.png"
             alt=""
-            width={70}
-            height={70}
-            className="-mt-4"
+            width={56}
+            height={56}
+            className="h-14 w-14 -translate-y-1 object-contain"
           />
         </Link>
       </div>
