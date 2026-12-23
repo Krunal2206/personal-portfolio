@@ -7,7 +7,7 @@ const NavigationLinks = ({
   className = "",
   itemClassName = "",
   linkClassName = "",
-  activeClassName = "text-[var(--secondary-color)]",
+  activeClassName = "navigation-link-active",
   renderItem = (item) => item.name,
   onClick,
   container: Container = "ul",
