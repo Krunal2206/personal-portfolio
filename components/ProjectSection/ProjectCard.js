@@ -10,6 +10,7 @@ const ProjectCard = ({ project, index }) => (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.2 }}
       className="group relative bg-white/10 backdrop-blur-md border border-white/20 rounded-xl overflow-hidden shadow-lg transition transform hover:-translate-y-2"
     >
