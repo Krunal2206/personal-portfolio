@@ -3,12 +3,14 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { CardSpotlight } from "./card-spotlight";
+import { FiBookOpen, FiBriefcase } from "react-icons/fi";
 
 // Renders a single education entry
 const EducationItem = ({ item }) => (
   <div>
     <h4 className="text-lg font-semibold text-[var(--secondary-color)]">
-      🎓 {item.degree}
+      <FiBookOpen className="inline-block mr-2 -mt-1" aria-hidden="true" />
+      {item.degree}
     </h4>
     <p>
       {item.institution}, {item.location}
@@ -21,7 +23,8 @@ const EducationItem = ({ item }) => (
 const ExperienceItem = ({ item }) => (
   <div className="space-y-1">
     <h4 className="text-lg font-semibold text-[var(--secondary-color)]">
-      💼 {item.role}
+      <FiBriefcase className="inline-block mr-2 -mt-1" aria-hidden="true" />
+      {item.role}
     </h4>
     <p className="text-[var(--primary-color)]">
       {item.company}
@@ -59,8 +62,11 @@ export const Tabs = ({
   activeTabClassName,
   tabClassName,
   contentClassName,
+  initialTabValue,
 }) => {
-  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [activeTab, setActiveTab] = useState(
+    () => tabs.find((tab) => tab.value === initialTabValue) ?? tabs[0],
+  );
 
   return (
     <div className={`flex flex-col lg:flex-row ${containerClassName}`}>

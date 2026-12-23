@@ -27,7 +27,7 @@ const TypewriterEffectLoop = () => {
       speed={40}
       deletionSpeed={40}
       repeat={Infinity}
-      className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-3xl sm:text-4xl font-bold"
+      className="inline-block min-h-[1.2em] text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-3xl sm:text-4xl font-bold"
     />
   );
 };
