@@ -1,4 +1,4 @@
-import { Dialog, Transition } from "@headlessui/react";
+import { Dialog, DialogPanel, Transition, TransitionChild } from "@headlessui/react";
 import { Fragment } from "react";
 import { IoMdClose } from "react-icons/io";
 import { scroller } from "react-scroll";
@@ -25,13 +25,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
   };
 
   return (
-    <Transition.Root show={isOpen} as={Fragment}>
+    <Transition show={isOpen} as={Fragment}>
       <Dialog as="div" className="fixed inset-0 z-50" onClose={toggleSidebar}>
         {/* Overlay */}
         <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
 
         <div className="fixed inset-y-0 left-0 flex max-w-xs w-full">
-          <Transition.Child
+          <TransitionChild
             as={Fragment}
             enter="transform transition ease-in-out duration-300"
             enterFrom="-translate-x-full"
@@ -40,7 +40,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
             leaveFrom="translate-x-0"
             leaveTo="-translate-x-full"
           >
-            <Dialog.Panel className="w-full max-w-xs bg-[var(--background-color)] text-[var(--primary-color)] shadow-lg border-r border-[var(--shadow-color)] p-6">
+            <DialogPanel className="w-full max-w-xs bg-[var(--background-color)] text-[var(--primary-color)] shadow-lg border-r border-[var(--shadow-color)] p-6">
               {/* Header */}
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-lg font-semibold">Profile</h2>
@@ -113,11 +113,11 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                   </p>
                 </div>
               </div>
-            </Dialog.Panel>
-          </Transition.Child>
+            </DialogPanel>
+          </TransitionChild>
         </div>
       </Dialog>
-    </Transition.Root>
+    </Transition>
   );
 };
 
