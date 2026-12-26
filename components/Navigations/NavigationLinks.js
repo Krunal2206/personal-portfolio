@@ -14,8 +14,8 @@ const NavigationLinks = ({
   itemComponent: ItemComponent = "li",
 }) => (
   <Container className={`flex ${className}`}>
-    {navigation.map((item, index) => (
-      <ItemComponent key={index} className={itemClassName}>
+    {navigation.map((item) => (
+      <ItemComponent key={item.href} className={itemClassName}>
         <Link
           to={item.href.replace("#", "")}
           href={item.href}
